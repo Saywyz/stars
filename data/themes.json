@@ -28,10 +28,6 @@
         {
           "repo": "patch-gg/pixelfx",
           "note": ""
-        },
-        {
-          "repo": "firecrawl/firecrawl",
-          "note": ""
         }
       ]
     },
@@ -98,6 +94,10 @@
         {
           "repo": "xDarkzx/Audacity-MCP",
           "note": ""
+        },
+        {
+          "repo": "firecrawl/firecrawl",
+          "note": "Firecrawl transforme des sites web en données propres et structurées pour alimenter vos agents IA."
         }
       ]
     },
