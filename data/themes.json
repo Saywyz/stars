@@ -28,6 +28,10 @@
         {
           "repo": "patch-gg/pixelfx",
           "note": ""
+        },
+        {
+          "repo": "firecrawl/firecrawl",
+          "note": ""
         }
       ]
     },
