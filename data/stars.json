@@ -3,70 +3,70 @@
     "repo": "heygen-com/hyperframes",
     "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
     "language": "TypeScript",
-    "stars": 96479,
+    "stars": 96943,
     "archived": false
   },
   {
     "repo": "feitangyuan/onetake",
     "description": "Motion films that never cut to the next slide: every beat grows out of the one before, one continuous camera, continuity measured by an oracle. Product launch films and feature demos, made with a coding agent.",
     "language": "Python",
-    "stars": 4890,
+    "stars": 4956,
     "archived": false
   },
   {
     "repo": "SYSTRAN/faster-whisper",
     "description": "Faster Whisper transcription with CTranslate2",
     "language": "Python",
-    "stars": 27277,
+    "stars": 27314,
     "archived": false
   },
   {
     "repo": "freemocap/freemocap",
     "description": "Free Motion Capture for Everyone 💀✨",
     "language": "TypeScript",
-    "stars": 10983,
+    "stars": 10987,
     "archived": false
   },
   {
     "repo": "hetpatel-11/Adobe_Premiere_Pro_MCP",
     "description": "Adobe Premiere Pro MCP. Tools for AI-driven video editing via MCP, for Codex, Claude, and other MCP clients.",
     "language": "TypeScript",
-    "stars": 1004,
+    "stars": 1011,
     "archived": false
   },
   {
     "repo": "patch-gg/pixelfx",
     "description": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
     "language": "JavaScript",
-    "stars": 11481,
+    "stars": 11701,
     "archived": false
   },
   {
     "repo": "NousResearch/hermes-agent",
     "description": "The agent that grows with you",
     "language": "Python",
-    "stars": 268670,
+    "stars": 268918,
     "archived": false
   },
   {
     "repo": "Graphify-Labs/graphify",
     "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
     "language": "Python",
-    "stars": 157607,
+    "stars": 158040,
     "archived": false
   },
   {
     "repo": "alirezarezvani/claude-skills",
     "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial & finance, and your daily productivity skills.",
     "language": "Python",
-    "stars": 30963,
+    "stars": 31015,
     "archived": false
   },
   {
     "repo": "gamedev-skills/awesome-gamedev-agent-skills",
     "description": "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.",
     "language": "Python",
-    "stars": 13603,
+    "stars": 13769,
     "archived": false
   },
   {
@@ -80,21 +80,21 @@
     "repo": "erkamyaman/rust-anything",
     "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
     "language": "Rust",
-    "stars": 14544,
+    "stars": 14847,
     "archived": false
   },
   {
     "repo": "stickerdaniel/linkedin-mcp-server",
     "description": "Open-source MCP server for LinkedIn. Give any MCP-compatible AI agent access to profiles, companies, jobs, and messages.",
     "language": "Python",
-    "stars": 4409,
+    "stars": 4415,
     "archived": false
   },
   {
     "repo": "Leonxlnx/earshot",
     "description": "Sound effects for coding agents: ask in plain words and earshot renders the sound in code. CPU-only, no audio model, open source.",
     "language": "Python",
-    "stars": 6549,
+    "stars": 6620,
     "archived": false
   },
   {
@@ -115,14 +115,14 @@
     "repo": "nickclyde/duckduckgo-mcp-server",
     "description": "A Model Context Protocol (MCP) server that provides web search capabilities through DuckDuckGo, with additional features for content fetching and parsing.",
     "language": "Python",
-    "stars": 1599,
+    "stars": 1600,
     "archived": false
   },
   {
     "repo": "phone-harness/mcp",
     "description": "Connect AI agents to real iPhones and Androids",
     "language": "Python",
-    "stars": 861,
+    "stars": 863,
     "archived": false
   },
   {
@@ -143,28 +143,28 @@
     "repo": "morluto/rea",
     "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
     "language": "TypeScript",
-    "stars": 490957,
+    "stars": 492125,
     "archived": false
   },
   {
     "repo": "skylot/jadx",
     "description": "Dex to Java decompiler",
     "language": "Java",
-    "stars": 52203,
+    "stars": 52224,
     "archived": false
   },
   {
     "repo": "heydamir/unslop",
     "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
     "language": "JavaScript",
-    "stars": 26743,
+    "stars": 27211,
     "archived": false
   },
   {
     "repo": "miqdadbadjuber/anti-slop",
     "description": "Rules for an AI coding agent to filter out generic AI-generated UI designs, text, and code.",
     "language": "Python",
-    "stars": 10923,
+    "stars": 11004,
     "archived": false
   },
   {
@@ -178,21 +178,21 @@
     "repo": "zubair-trabzada/geo-seo-claude",
     "description": "GEO-first SEO skill for Claude Code. Comprehensive AI search optimization for any website — citability scoring, AI crawler analysis, brand authority, schema markup, platform-specific optimization, and PDF reports.  If you want learn how to sell this to real businesses, check out the skool community",
     "language": "Python",
-    "stars": 12162,
+    "stars": 12181,
     "archived": false
   },
   {
     "repo": "AgriciDaniel/claude-seo",
     "description": "Universal SEO skill for Claude Code. 29 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 11 optional extensions for live SEO data.",
     "language": "Python",
-    "stars": 34872,
+    "stars": 35026,
     "archived": false
   },
   {
     "repo": "firecrawl/firecrawl",
     "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
     "language": "TypeScript",
-    "stars": 217418,
+    "stars": 217840,
     "archived": false
   }
 ]
