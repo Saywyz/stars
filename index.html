@@ -137,7 +137,7 @@
   .chip[aria-pressed="true"] { background: var(--chip-on); border-color: var(--chip-on); color: var(--chip-on-text); }
   .chip[aria-pressed="true"] span { color: inherit; opacity: .65; }
   .chip:disabled { opacity: .4; cursor: default; }
-  .chip:focus-visible, .ghost:focus-visible, summary:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip:focus-visible, .ghost:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Catégories */
   main { padding-top: 8px; padding-bottom: 48px; }
@@ -179,6 +179,20 @@
   .name .owner { color: var(--muted); font-weight: 400; display: block; font-size: 12px; }
   .arrow { margin-left: auto; color: var(--muted); opacity: 0; transform: translate(-3px, 3px); transition: opacity .18s, transform .18s; flex: none; }
   .card:hover .arrow { opacity: 1; transform: none; color: var(--accent); }
+  .card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .link { color: inherit; text-decoration: none; outline: none; }
+  .link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .copy {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-left: auto; padding: 3px 8px;
+    font: 12px var(--mono); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 6px; background: var(--card);
+    cursor: pointer; white-space: nowrap;
+  }
+  .copy:hover { color: var(--text); border-color: var(--border-strong); }
+  .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .copy.done { color: var(--accent); border-color: var(--accent); }
   .note { margin: 0; color: var(--text); font-size: 14.5px; flex: 1; }
   .meta { display: flex; gap: 14px; color: var(--muted); font: 12px var(--mono); padding-top: 2px; }
   .meta .stars { color: var(--star); }
@@ -254,6 +268,16 @@ async function load() {
   render(themes);
 }
 
+const COPY = `<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>`;
+// Repli sur execCommand quand l'API presse-papiers est refusée (iframe, page en http, vieux navigateur).
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const t = Object.assign(document.createElement("textarea"), { value: text });
+  t.style.cssText = "position:fixed;opacity:0";
+  document.body.append(t); t.select();
+  const ok = document.execCommand("copy"); t.remove();
+  return ok;
+}
 const ARROW = `<svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.53 12.53a.75.75 0 0 1-1.06-1.06L9.94 5H5.75a.75.75 0 0 1 0-1.5h6a.75.75 0 0 1 .75.75v6a.75.75 0 0 1-1.5 0V6.06Z"/></svg>`;
 
 function card(r) {
@@ -263,15 +287,16 @@ function card(r) {
     ? `<span><i class="dot" style="background:${LANG[r.language] || "#8b949e"}"></i>${esc(r.language)}</span>` : "";
   const st = r.stars != null ? `<span class="stars">★ ${fmt(r.stars)}</span>` : "";
   const hay = [r.repo, r.note, r.description, r.language].join(" ").toLowerCase();
-  return `<a class="card" href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener" data-hay="${esc(hay)}">
+  const url = `https://github.com/${esc(r.repo)}`;
+  return `<div class="card" data-hay="${esc(hay)}">
     <div class="top">
       <img class="avatar" src="https://github.com/${esc(owner)}.png?size=56" alt="" width="28" height="28" loading="lazy">
-      <div class="name"><span class="owner">${esc(owner)}</span>${esc(name)}</div>
+      <a class="name link" href="${url}" target="_blank" rel="noopener"><span class="owner">${esc(owner)}</span>${esc(name)}</a>
       ${ARROW}
     </div>
     ${text ? `<p class="note">${esc(text)}</p>` : ""}
-    <div class="meta">${st}${lang}</div>
-  </a>`;
+    <div class="meta">${st}${lang}<button class="copy" type="button" data-url="${url}" aria-label="Copier le lien de ${esc(r.repo)}">${COPY}<span>Copier le lien</span></button></div>
+  </div>`;
 }
 
 const FOLD_IN = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.896 2H8.75V.75a.75.75 0 0 0-1.5 0V2H5.104a.25.25 0 0 0-.177.427l2.896 2.896a.25.25 0 0 0 .354 0l2.896-2.896A.25.25 0 0 0 10.896 2ZM8.75 15.25a.75.75 0 0 1-1.5 0V14H5.104a.25.25 0 0 1-.177-.427l2.896-2.896a.25.25 0 0 1 .354 0l2.896 2.896a.25.25 0 0 1-.177.427H8.75v1.25Zm-6.5-6.5a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5ZM6 8a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1 0-1.5h.5A.75.75 0 0 1 6 8Zm2.25.75a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5ZM12 8a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1 0-1.5h.5A.75.75 0 0 1 12 8Zm2.25.75a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5Z"/></svg>`;
@@ -341,6 +366,15 @@ function render(themes) {
     syncHash(); update();
   });
 
+  list.addEventListener("click", async e => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    const label = b.querySelector("span");
+    if (await copy(b.dataset.url)) { label.textContent = "Copié !"; b.classList.add("done"); }
+    else label.textContent = "Échec de la copie";
+    clearTimeout(b._t);
+    b._t = setTimeout(() => { label.textContent = "Copier le lien"; b.classList.remove("done"); }, 1600);
+  });
+
   list.addEventListener("toggle", e => {
     const s = e.target; if (!s.matches?.("details.theme")) return;
     s.open ? closed.delete(s.id) : closed.add(s.id);
@@ -357,7 +391,7 @@ function render(themes) {
   q.addEventListener("input", update);
   q.addEventListener("keydown", e => {
     if (e.key === "Escape") { q.value = ""; update(); q.blur(); }
-    if (e.key === "Enter") { const first = list.querySelector("details.theme:not([hidden]) .card:not([hidden])"); if (first) window.open(first.href, "_blank"); }
+    if (e.key === "Enter") { const first = list.querySelector("details.theme:not([hidden]) .card:not([hidden]) .link"); if (first) window.open(first.href, "_blank"); }
   });
   document.addEventListener("keydown", e => {
     if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
